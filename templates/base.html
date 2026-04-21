@@ -1,30 +1,84 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Management</title>
+<title>Student System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+*{font-family:Inter;margin:0;padding:0;box-sizing:border-box;}
+body{background:#0f172a;color:#fff;}
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+.navbar{
+    display:flex;justify-content:space-between;
+    padding:15px 40px;background:#020617;
+    box-shadow:0 2px 10px rgba(0,0,0,0.5);
+}
+.navbar a{color:#e2e8f0;text-decoration:none;margin-left:20px;}
+.navbar a:hover{color:#38bdf8;}
+
+.container{padding:40px;}
+
+.card{
+    background:#111827;
+    border-radius:14px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;}
+}
+
+input{
+    width:100%;padding:10px;border-radius:8px;
+    border:1px solid #334155;background:#020617;color:white;
+    margin-bottom:10px;
+}
+input:focus{outline:none;border-color:#38bdf8;}
+
+button{
+    padding:8px 14px;border:none;border-radius:8px;
+    background:#38bdf8;color:black;font-weight:600;
+    cursor:pointer;transition:0.3s;
+}
+button:hover{background:#0ea5e9;transform:scale(1.05);}
+
+table{
+    width:100%;border-collapse:collapse;margin-top:10px;
+    background:#020617;border-radius:10px;overflow:hidden;
+}
+th{
+    background:#1e293b;color:#38bdf8;padding:12px;
+}
+td{
+    padding:12px;text-align:center;border-bottom:1px solid #1e293b;
+}
+tr:hover{background:#1e293b;}
+
+.actions button{margin:2px;}
+
+.center{
+    display:flex;justify-content:center;align-items:center;
+    height:90vh;
+}
+</style>
 </head>
-
 <body>
 
-<!-- NAVBAR -->
 {% if request.path != '/login/' %}
-<nav class="navbar navbar-dark bg-dark px-3">
-    <span class="navbar-brand">Student System</span>
+<div class="navbar">
+    <div>🎓 Student System</div>
     <div>
-        <a href="/" class="btn btn-light btn-sm">Home</a>
-        <a href="/add/" class="btn btn-success btn-sm">Add Student</a>
-        <a href="/logout/" class="btn btn-danger btn-sm">Logout</a>
+        <a href="/">Home</a>
+        <a href="/add/">Add Student</a>
     </div>
-</nav>
+</div>
 {% endif %}
 
-<!-- CONTENT -->
-<div class="container mt-4">
-    {% block content %}
-    {% endblock %}
+<div class="container">
+{% block content %}{% endblock %}
 </div>
 
 </body>
